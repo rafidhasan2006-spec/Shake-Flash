@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-backdrop: #060709;
+  --color-obsidian: #0B0C0E;
+  --color-surface: #13161B;
+  --color-surface-raised: #1B1F26;
+  --color-hairline: #232831;
+  --color-hairline-strong: #323946;
+  --color-ink: #F2F4F7;
+  --color-ink-muted: #9AA2B1;
+  --color-ink-subtle: #6E7787;
+  --color-torch: #F5A623;
+  --color-torch-hover: #FBBF24;
+  --color-torch-soft: #F5A6231F;
+  --color-nominal: #34D399;
+  --color-fault: #F87171;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-backdrop);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-backdrop);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  [role="switch"],
+  [role="radio"] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-torch);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Custom precision touch-friendly range slider */
+input[type="range"].sf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-hairline-strong);
+  cursor: pointer;
+  touch-action: pan-x;
+}
+
+input[type="range"].sf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-torch);
+  border: 2.5px solid var(--color-obsidian);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].sf-slider::-webkit-slider-thumb:hover,
+input[type="range"].sf-slider::-webkit-slider-thumb:active {
+  transform: scale(1.14);
+}
+
+input[type="range"].sf-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-torch);
+  border: 2.5px solid var(--color-obsidian);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle native tab transition */
+@keyframes sf-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sf-view-enter {
+  animation: sf-view-enter 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Splash screen animations */
+@keyframes sf-splash-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sf-splash-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sf-splash-credit {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sf-splash-logo {
+  animation: sf-splash-logo 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sf-splash-bar {
+  animation: sf-splash-bar 1150ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.sf-splash-credit {
+  animation: sf-splash-credit 420ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+@keyframes sf-phone-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-6px) rotate(-1.2deg); }
+  60% { transform: translateX(6px) rotate(1.2deg); }
+  85% { transform: translateX(-3px) rotate(-0.5deg); }
+}
+
+.animate-phone-shake {
+  animation: sf-phone-shake 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Required to keep accelerometer double-shake detection active in the
+        background and while the screen is off (Android 10-16). On Android 14+
+        (API 34+), FOREGROUND_SERVICE_SPECIAL_USE is mandatory alongside
+        android:foregroundServiceType="specialUse".
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!--
+        Runtime permission on Android 13+ (API 33+) to show the persistent
+        foreground service notification and lock-screen quick actions.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+        Used to hold a periodically renewed PARTIAL_WAKE_LOCK while the screen
+        is OFF and "Work when screen is off" is enabled, keeping the CPU awake
+        so the accelerometer detects double shakes without turning the screen on.
+    -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Optional subtle haptic pulse when a double shake toggles the flashlight. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!--
+        Allows restoring the foreground service after a phone reboot when the
+        user has both Shake Detection and Restart After Reboot enabled.
+    -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+        Allows opening Android's direct one-tap battery optimization exemption
+        dialog when the user taps "Unrestricted battery" so OEMs do not kill
+        locked-screen shake detection.
+    -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!--
+        NOTE: android.permission.CAMERA is intentionally NOT requested.
+        CameraManager.setTorchMode() works natively on Android 6.0+ (including
+        while the screen is completely OFF and locked) without CAMERA permission.
+        This app contains no camera-launching features or gestures.
+    -->
+
+    <!--
+        Declare hardware features as optional so the app remains installable on
+        devices lacking a flash or accelerometer and shows clear guidance.
+    -->
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false" />
+
+    <application
+        android:name=".ShakeFlashApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ShakeFlash"
+        tools:targetApi="36">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.ShakeFlash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".service.ShakeDetectionService"
+            android:enabled="true"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Continuous user-enabled accelerometer monitoring to toggle the rear LED flashlight ON or OFF on a double shake, including while the screen is off or locked." />
+        </service>
+
+        <receiver
+            android:name=".service.BootCompletedReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

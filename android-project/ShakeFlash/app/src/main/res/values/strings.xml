@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shake Flash</string>
+    <string name="app_credit">Made by Rafid Hasan, KUET</string>
+
+    <string name="channel_service_name">Shake Detection Service</string>
+    <string name="channel_service_description">Keeps double-shake flashlight detection active in the background and while the screen is off.</string>
+
+    <string name="notification_service_title_active">Shake Flash is active</string>
+    <string name="notification_service_title_torch_on">Flashlight is ON</string>
+    <string name="notification_service_text_ready">Double shake to toggle flashlight ON or OFF</string>
+    <string name="notification_service_text_locked_ready">Screen-off ready · Double shake to toggle</string>
+    <string name="notification_service_text_paused">Paused while screen is off</string>
+
+    <string name="notification_action_toggle_flash">Toggle Flash</string>
+    <string name="notification_action_stop">Stop</string>
+</resources>

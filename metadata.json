@@ -1,0 +1,6 @@
+{
+  "name": "Shake Flash",
+  "description": "Instant double-shake flashlight app. Shake twice to turn ON, shake twice again to turn OFF. Made by Rafid Hasan, KUET.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
